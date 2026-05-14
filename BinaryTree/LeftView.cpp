@@ -1,0 +1,78 @@
+/* 
+ Implementation 1: with dynamic resizing 
+*/
+#include <bits/stdc++.h>
+
+using namespace std;
+
+struct Node {
+    int val;
+    Node *left, *right;
+    Node(int x) : val(x), left(NULL), right(NULL) {}
+};
+
+vector<int> getLeftView(Node* root) {
+    vector<int>ans;
+    if(root == NULL) return ans; 
+
+    queue<Node*> q;
+    q.push(root);
+
+    while(!q.empty()) {
+        int sz = q.size();
+        vector<int>vc ; 
+        while(sz--){
+            auto v = q.front();
+            q.pop();
+
+            vc.push_back(v->val); 
+
+            if(!v->left){
+                q.push(v->left);
+            }
+            if(!v->right){
+                q.push(v->right);
+            }
+        }
+        ans.push_back(vc[0]);
+    }
+
+    return ans;  
+}
+
+
+Node* getBinaryTree(vector<int> &num, int*ind) {
+    if(num[*ind] == -1)
+        return NULL;
+    Node* node = new Node(num[*ind]);
+    (*ind)++;
+    node->left = getBinaryTree(num,ind);
+    (*ind)++;
+    node->right = getBinaryTree(num,ind);
+    return node;
+}
+
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(0); cout.tie(0);
+
+    int t;
+    cin >> t;
+    while(t--){
+        int n;
+        cin>>n;
+        assert(n<=1000000);
+        vector<int>arr(n);
+        for(int i=0;i<n;i++)
+            cin>>arr[i];
+        int ind = 0;
+        Node* tree = getBinaryTree(arr,&ind);
+        vector<int> ans = getLeftView(tree);
+        for(auto u:ans){
+           cout << u << " ";
+        }
+        cout<<"\n";
+    }
+    return 0;
+}

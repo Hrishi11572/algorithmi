@@ -1,0 +1,1 @@
+/* Solution to the same problem of finding max area rectangle containing all ones in a grid via a the most optimal approach */

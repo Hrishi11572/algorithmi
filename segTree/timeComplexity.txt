@@ -1,0 +1,14 @@
+An important point to make. 
+About the time complexity in a segment tree 
+
+Since the height of segment tree is bounded by Log2(N), so the update operation which updates the value at an index takes O(height) = O(logN) time. 
+
+/** 
+
+The Important discussion is about the Time complexity of the query operation, it also take O( logN ) time, but why ? 
+
+==> It is important to note a very key observation about what a segment tree does, Say we want to fint the range sum for l = 1 to r = n, normally, we would traverse over the range and obtain the sum, but that operation costs O(N) time!!
+
+==> An optimised approach is that of a seg-tree, it divides the range between l to r into O(2 * Log(r-l+1)) number of nodes, so, instead of traversing in O(N), we are done in O(LogN);
+
+==> How's that ?? At whatever range of segment tree we are, we combine multiple pair of two nodes and merge them to make the top level node . At any particular level, at most 2 nodes are left uncombined, as the height of tree is LogN, so we can divide the range in O(2LogN) nodes, hence the query takes O(logN) time 
